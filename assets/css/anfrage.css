@@ -124,3 +124,6 @@ main { padding: 0 var(--gut); }
 @media (max-width: 380px) {
   .ah-cta { display: none; }
 }
+/* Handy-Nachbesserung 07.12.2026: Skip-Link per clip versteckt, beim Fokus 44 px hoch */
+.skip { left: 16px; top: 16px; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; white-space: nowrap; }
+.skip:focus { clip-path: none; width: auto; height: auto; min-height: 44px; display: inline-flex; align-items: center; }
