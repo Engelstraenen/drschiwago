@@ -21,9 +21,15 @@
     if (portrait && IMG[key + '-m']) key += '-m'; // eigenes Hochformat-Motiv fürs Handy
     const m = IMG[key];
     if (!m) { img.classList.add('is-missing'); return; }
-    img.src = BASE + m.s;
+    let sz = img.closest('.bar, .frame, .plate, .gal__item, .course__img') ? '(max-width: 720px) 90vw, 40vw' : '100vw';
+    /* Handy hochkant: object-fit:cover in hohen Kästen zeigt das Bild breiter als 100vw → echte Breite angeben, sonst lädt der Browser die zu kleine Datei (matschig) */
+    if (portrait && sz === '100vw' && getComputedStyle(img).objectFit === 'cover') {
+      const r = img.getBoundingClientRect();
+      if (r.width && r.height) sz = Math.ceil(Math.max(r.width, r.height * m.w / m.h)) + 'px';
+    }
+    img.sizes = sz;
     img.srcset = `${BASE + m.s} ${m.sw}w, ${BASE + m.l} ${m.lw}w`;
-    img.sizes = img.closest('.bar, .frame, .plate, .gal__item, .course__img') ? '(max-width: 720px) 90vw, 40vw' : '100vw';
+    img.src = BASE + m.s;
     img.decoding = 'async';
     if (!img.closest('.hero, .chero')) img.loading = 'lazy';
     img.width = m.w; img.height = m.h;
